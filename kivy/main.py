@@ -38,6 +38,16 @@ Window.softinput_mode = "below_target"
 
 # Import your local screen classes & modules
 from screens.divider import MyMDDivider
+
+# Install PyAV video backend when the built-in providers (ffpyplayer /
+# ffmpeg) are unavailable – e.g. on macOS with Homebrew's modern ffmpeg.
+try:
+    import kivy.uix.video as _kv_video
+    if _kv_video.CoreVideo is None or _kv_video.CoreVideo.__name__ == 'VideoNull':
+        from screens.video_pyav import VideoAV
+        _kv_video.CoreVideo = VideoAV
+except Exception as _e:
+    print(f"VideoAV fallback not applied: {_e}")
 from sketchApi import get_split_lens, initiate_sketch
 
 ## Global definitions
